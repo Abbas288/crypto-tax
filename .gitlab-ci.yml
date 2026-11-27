@@ -1,0 +1,41 @@
+image: node:22
+
+stages:
+  - check
+
+default:
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+# The jobs share one stage, so one pipeline shows every problem.
+format:
+  stage: check
+  script:
+    - npm run format:check
+
+lint:
+  stage: check
+  script:
+    - npm run lint
+
+# Other commits must pass every test.
+test:
+  stage: check
+  script:
+    - npm test
+  rules:
+    - if: $CI_COMMIT_MESSAGE !~ /^red/i
+
+# A red commit must add a failing test, so the job fails if every test passes.
+test-red:
+  stage: check
+  script:
+    - if npm test; then echo "A red commit needs a failing test."; exit 1; fi
+  rules:
+    - if: $CI_COMMIT_MESSAGE =~ /^red/i
