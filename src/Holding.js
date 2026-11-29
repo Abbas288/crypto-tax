@@ -3,6 +3,7 @@
  */
 export class Holding {
   #quantity = 0
+  #acquisitionCost = 0
 
   /**
    * Units currently held.
@@ -14,11 +15,22 @@ export class Holding {
   }
 
   /**
-   * Records bought units.
+   * Acquisition cost per unit, by the average cost method.
+   *
+   * @returns {number} In SEK, recalculated after every buy.
+   */
+  get averageCost() {
+    return this.#acquisitionCost / this.#quantity
+  }
+
+  /**
+   * Adds the units and their cost to the holding.
    *
    * @param {number} quantity Units bought, can be a fraction such as 0.5.
+   * @param {number} acquisitionCost Paid for the units, in SEK.
    */
-  buy(quantity) {
-    this.#quantity = quantity
+  buy(quantity, acquisitionCost) {
+    this.#quantity += quantity
+    this.#acquisitionCost += acquisitionCost
   }
 }
