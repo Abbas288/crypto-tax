@@ -7,4 +7,12 @@ describe('Holding', () => {
 
     expect(holding.quantity).toBe(0)
   })
+
+  test('quantity should be the bought units after one buy', () => {
+    const holding = new Holding()
+
+    holding.buy(2, 1000)
+
+    expect(holding.quantity).toBe(2)
+  })
 })
