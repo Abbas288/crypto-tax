@@ -5,9 +5,9 @@ export class Holding {
   #quantity = 0
 
   /**
-   * The number of units held.
+   * Units currently held.
    *
-   * @returns {number} The quantity.
+   * @returns {number} Can be a fraction, such as 0.5 BTC.
    */
   get quantity() {
     return this.#quantity
