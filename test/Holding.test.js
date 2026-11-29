@@ -15,4 +15,13 @@ describe('Holding', () => {
 
     expect(holding.quantity).toBe(2)
   })
+
+  test('averageCost should be the acquisition cost per unit after two buys', () => {
+    const holding = new Holding()
+
+    holding.buy(10, 10000)
+    holding.buy(10, 50000)
+
+    expect(holding.averageCost).toBe(3000)
+  })
 })
