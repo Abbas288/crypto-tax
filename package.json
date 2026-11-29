@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "lint:fix": "prettier --write . && eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "ready": "npm run lint:fix && npm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
