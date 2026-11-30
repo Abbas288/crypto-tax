@@ -18,6 +18,15 @@ export class Divestment {
   }
 
   /**
+   * Average cost times the divested units.
+   *
+   * @returns {number} In SEK.
+   */
+  get acquisitionCost() {
+    return this.#acquisitionCost
+  }
+
+  /**
    * Sale price minus acquisition cost.
    *
    * @returns {number} Capital gain in SEK, 0 for a loss.
