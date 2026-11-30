@@ -19,4 +19,10 @@ describe('Divestment', () => {
 
     expect(divestment.gain).toBe(0)
   })
+
+  test('loss should be 0 for a divestment at a gain', () => {
+    const divestment = new Divestment({ salePrice: 60000, acquisitionCost: 45000 })
+
+    expect(divestment.loss).toBe(0)
+  })
 })
