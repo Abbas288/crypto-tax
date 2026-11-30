@@ -22,4 +22,21 @@ describe('Portfolio', () => {
 
     expect(mockFactory.create).toHaveBeenCalledTimes(2)
   })
+
+  test('divest should return the divestment from the holding of that asset', () => {
+    const ethereumDivestment = {}
+    const stubFactory = {
+      create: vi
+        .fn()
+        .mockReturnValueOnce({ buy: vi.fn(), divest: vi.fn() })
+        .mockReturnValueOnce({ buy: vi.fn(), divest: () => ethereumDivestment }),
+    }
+    const portfolio = new Portfolio(stubFactory)
+    portfolio.buy('Bitcoin', 0.5, 20000)
+    portfolio.buy('Ethereum', 2, 30000)
+
+    const divestment = portfolio.divest('Ethereum', 1, 25000)
+
+    expect(divestment).toBe(ethereumDivestment)
+  })
 })
