@@ -42,6 +42,8 @@ export class Holding {
    * @returns {number} Capital gain in SEK, negative for a loss.
    */
   divest(quantity, salePrice) {
-    return salePrice - this.averageCost * quantity
+    const gain = salePrice - this.averageCost * quantity
+    this.#quantity -= quantity
+    return gain
   }
 }
