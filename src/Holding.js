@@ -1,3 +1,5 @@
+import { Divestment } from './Divestment.js'
+
 /**
  * The units of one crypto asset and what they cost.
  */
@@ -39,7 +41,7 @@ export class Holding {
    *
    * @param {number} quantity Units divested, can be a fraction.
    * @param {number} salePrice Received in SEK, or the market value for a swap or payment.
-   * @returns {number} Capital gain in SEK, negative for a loss.
+   * @returns {Divestment} The amounts for K4 section D.
    * @throws {RangeError} If quantity is more than the units held.
    */
   divest(quantity, salePrice) {
@@ -50,6 +52,6 @@ export class Holding {
     const acquisitionCost = this.averageCost * quantity
     this.#quantity -= quantity
     this.#acquisitionCost -= acquisitionCost
-    return salePrice - acquisitionCost
+    return new Divestment({ salePrice, acquisitionCost })
   }
 }
