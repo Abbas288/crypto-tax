@@ -34,4 +34,14 @@ describe('Holding', () => {
 
     expect(gain).toBe(15000)
   })
+
+  test('quantity should be reduced by the divested units', () => {
+    const holding = new Holding()
+    holding.buy(10, 10000)
+    holding.buy(10, 50000)
+
+    holding.divest(15, 60000)
+
+    expect(holding.quantity).toBe(5)
+  })
 })
