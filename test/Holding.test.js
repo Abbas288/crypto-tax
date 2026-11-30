@@ -29,10 +29,10 @@ describe('Holding', () => {
       expect(holding.averageCost).toBe(3000)
     })
 
-    test('divest should return the capital gain on the divested units', () => {
-      const gain = holding.divest(15, 60000)
+    test('divest should return a divestment costed at the average cost', () => {
+      const divestment = holding.divest(15, 60000)
 
-      expect(gain).toBe(15000)
+      expect(divestment.acquisitionCost).toBe(45000)
     })
 
     test('quantity should be reduced by the divested units', () => {
