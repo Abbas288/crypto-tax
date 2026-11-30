@@ -25,4 +25,13 @@ export class Divestment {
   get gain() {
     return this.#salePrice - this.#acquisitionCost
   }
+
+  /**
+   * Acquisition cost minus sale price.
+   *
+   * @returns {number} Capital loss in SEK, as a positive amount.
+   */
+  get loss() {
+    return this.#acquisitionCost - this.#salePrice
+  }
 }
