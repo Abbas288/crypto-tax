@@ -33,4 +33,15 @@ export class Holding {
     this.#quantity += quantity
     this.#acquisitionCost += acquisitionCost
   }
+
+  /**
+   * A sale, swap or payment, costed at the average cost per unit.
+   *
+   * @param {number} quantity Units divested, can be a fraction.
+   * @param {number} salePrice Received in SEK, or the market value for a swap or payment.
+   * @returns {number} Capital gain in SEK, negative for a loss.
+   */
+  divest(quantity, salePrice) {
+    return salePrice - this.averageCost * quantity
+  }
 }
