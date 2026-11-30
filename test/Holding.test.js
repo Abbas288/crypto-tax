@@ -40,5 +40,12 @@ describe('Holding', () => {
 
       expect(holding.quantity).toBe(5)
     })
+
+    test('averageCost should use the remaining cost when buying after a divest', () => {
+      holding.divest(15, 60000)
+      holding.buy(5, 25000)
+
+      expect(holding.averageCost).toBe(4000)
+    })
   })
 })
