@@ -40,8 +40,13 @@ export class Holding {
    * @param {number} quantity Units divested, can be a fraction.
    * @param {number} salePrice Received in SEK, or the market value for a swap or payment.
    * @returns {number} Capital gain in SEK, negative for a loss.
+   * @throws {RangeError} If quantity is more than the units held.
    */
   divest(quantity, salePrice) {
+    if (quantity > this.#quantity) {
+      throw new RangeError('Cannot divest more units than held.')
+    }
+
     const acquisitionCost = this.averageCost * quantity
     this.#quantity -= quantity
     this.#acquisitionCost -= acquisitionCost
