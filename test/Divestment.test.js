@@ -16,6 +16,10 @@ describe('Divestment', () => {
     test('loss should be 0', () => {
       expect(divestment.loss).toBe(0)
     })
+
+    test('acquisitionCost should be the amount it was created with', () => {
+      expect(divestment.acquisitionCost).toBe(45000)
+    })
   })
 
   describe('at a loss, sold for 15000 with acquisition cost 20000', () => {
