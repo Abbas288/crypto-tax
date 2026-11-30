@@ -11,4 +11,15 @@ describe('Portfolio', () => {
 
     expect(mockHolding.buy).toHaveBeenCalledWith(0.5, 20000)
   })
+
+  test('buy should create one holding per asset', () => {
+    const mockFactory = { create: vi.fn(() => ({ buy: vi.fn() })) }
+    const portfolio = new Portfolio(mockFactory)
+
+    portfolio.buy('Bitcoin', 0.5, 20000)
+    portfolio.buy('Ethereum', 2, 30000)
+    portfolio.buy('Bitcoin', 0.2, 10000)
+
+    expect(mockFactory.create).toHaveBeenCalledTimes(2)
+  })
 })
