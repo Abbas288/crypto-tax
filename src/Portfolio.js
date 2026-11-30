@@ -28,4 +28,16 @@ export class Portfolio {
 
     this.#holdings.get(asset).buy(quantity, acquisitionCost)
   }
+
+  /**
+   * A sale, swap or payment with units of an asset.
+   *
+   * @param {string} asset Such as 'Bitcoin', the Beteckning on K4.
+   * @param {number} quantity Units divested, can be a fraction.
+   * @param {number} salePrice Received in SEK, or the market value for a swap or payment.
+   * @returns {import('./Divestment.js').Divestment} The amounts for K4 section D.
+   */
+  divest(asset, quantity, salePrice) {
+    return this.#holdings.get(asset).divest(quantity, salePrice)
+  }
 }
