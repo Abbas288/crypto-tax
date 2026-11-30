@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { Holding } from '../src/Holding.js'
 
 describe('Holding', () => {
@@ -16,32 +16,29 @@ describe('Holding', () => {
     expect(holding.quantity).toBe(2)
   })
 
-  test('averageCost should be the acquisition cost per unit after two buys', () => {
-    const holding = new Holding()
+  describe('after buying 10 units for 10000 and 10 more for 50000', () => {
+    let holding
 
-    holding.buy(10, 10000)
-    holding.buy(10, 50000)
+    beforeEach(() => {
+      holding = new Holding()
+      holding.buy(10, 10000)
+      holding.buy(10, 50000)
+    })
 
-    expect(holding.averageCost).toBe(3000)
-  })
+    test('averageCost should be the acquisition cost per unit', () => {
+      expect(holding.averageCost).toBe(3000)
+    })
 
-  test('divest should return the capital gain on the divested units', () => {
-    const holding = new Holding()
-    holding.buy(10, 10000)
-    holding.buy(10, 50000)
+    test('divest should return the capital gain on the divested units', () => {
+      const gain = holding.divest(15, 60000)
 
-    const gain = holding.divest(15, 60000)
+      expect(gain).toBe(15000)
+    })
 
-    expect(gain).toBe(15000)
-  })
+    test('quantity should be reduced by the divested units', () => {
+      holding.divest(15, 60000)
 
-  test('quantity should be reduced by the divested units', () => {
-    const holding = new Holding()
-    holding.buy(10, 10000)
-    holding.buy(10, 50000)
-
-    holding.divest(15, 60000)
-
-    expect(holding.quantity).toBe(5)
+      expect(holding.quantity).toBe(5)
+    })
   })
 })
