@@ -28,4 +28,16 @@ describe('K4SectionD', () => {
 
     expect(k4.lossFor('Bitcoin')).toBe(6000)
   })
+
+  test('rows should list each asset once, with its summed gain and loss', () => {
+    const k4 = new K4SectionD()
+    k4.add('Bitcoin', { gain: 15000, loss: 0 })
+    k4.add('Ethereum', { gain: 0, loss: 2000 })
+    k4.add('Bitcoin', { gain: 0, loss: 5000 })
+
+    expect(k4.rows).toEqual([
+      { asset: 'Bitcoin', gain: 15000, loss: 5000 },
+      { asset: 'Ethereum', gain: 0, loss: 2000 },
+    ])
+  })
 })
