@@ -2,8 +2,7 @@
  * Section D of annexe K4: gains and losses per crypto asset, summed separately.
  */
 export class K4SectionD {
-  #gains = new Map()
-  #losses = new Map()
+  #rows = new Map()
 
   /**
    * Adds one divestment to the row of its asset.
@@ -12,8 +11,8 @@ export class K4SectionD {
    * @param {object} divestment A Divestment, or anything with gain and loss in SEK.
    */
   add(asset, divestment) {
-    this.#gains.set(asset, this.gainFor(asset) + divestment.gain)
-    this.#losses.set(asset, this.lossFor(asset) + divestment.loss)
+    const row = this.#rowFor(asset)
+    this.#rows.set(asset, { gain: row.gain + divestment.gain, loss: row.loss + divestment.loss })
   }
 
   /**
@@ -23,7 +22,7 @@ export class K4SectionD {
    * @returns {number} In SEK, 0 for an asset without divestments.
    */
   gainFor(asset) {
-    return this.#gains.get(asset) ?? 0
+    return this.#rowFor(asset).gain
   }
 
   /**
@@ -33,6 +32,16 @@ export class K4SectionD {
    * @returns {number} In SEK as a positive amount, 0 for an asset without divestments.
    */
   lossFor(asset) {
-    return this.#losses.get(asset) ?? 0
+    return this.#rowFor(asset).loss
+  }
+
+  /**
+   * The summed row of an asset, without storing anything.
+   *
+   * @param {string} asset Such as 'Bitcoin'.
+   * @returns {object} Gain and loss in SEK, both 0 for an asset without divestments.
+   */
+  #rowFor(asset) {
+    return this.#rows.get(asset) ?? { gain: 0, loss: 0 }
   }
 }
