@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sv" class="h-100">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kryptoskatt K4</title>
+    <!-- Bootstrap 5.3.9 from jsDelivr; the layout is Bootstrap's "Sticky footer navbar" example. -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+    <style>
+      :root {
+        --btc-orange: #f7931a;
+        --btc-grey: #4d4d4d;
+      }
+      .navbar-btc {
+        background-color: var(--btc-grey);
+      }
+      .navbar-btc .navbar-brand {
+        color: var(--btc-orange);
+        font-weight: 600;
+      }
+      .table-btc thead th {
+        border-bottom: 2px solid var(--btc-orange);
+      }
+      main > .container {
+        padding: 60px 15px 0;
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column h-100">
+    <header>
+      <nav class="navbar fixed-top navbar-btc" data-bs-theme="dark">
+        <div class="container-fluid">
+          <span class="navbar-brand">₿ Kryptoskatt</span>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-shrink-0">
+      <div class="container">
+        <h1 class="mt-5">K4 avsnitt D</h1>
+        <p class="lead">
+          Genomsnittsmetoden enligt Skatteverket. Välj en CSV-fil med kolumnerna
+          <code>type,asset,quantity,amount</code>, där <code>type</code> är <code>buy</code> eller
+          <code>divest</code> och beloppen är i kronor.
+        </p>
+        <input class="form-control mb-3" type="file" id="csv-file" accept=".csv,text/csv" />
+        <div class="alert alert-danger d-none" id="error" role="alert"></div>
+        <table class="table table-btc">
+          <thead>
+            <tr>
+              <th scope="col">Beteckning</th>
+              <th scope="col" class="text-end">Vinst (kr)</th>
+              <th scope="col" class="text-end">Förlust (kr)</th>
+            </tr>
+          </thead>
+          <tbody id="k4-rows"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-body-tertiary">
+      <div class="container">
+        <span class="text-body-secondary">Vinst och förlust redovisas var för sig, utan kvittning.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/ui/main.js"></script>
+  </body>
+</html>
