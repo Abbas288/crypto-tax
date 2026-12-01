@@ -10,4 +10,12 @@ describe('K4SectionD', () => {
 
     expect(k4.gainFor('Bitcoin')).toBe(15620)
   })
+
+  test('gainFor should keep the gains of each asset apart', () => {
+    const k4 = new K4SectionD()
+    k4.add('Bitcoin', { gain: 15000, loss: 0 })
+    k4.add('Ethereum', { gain: 3000, loss: 0 })
+
+    expect(k4.gainFor('Ethereum')).toBe(3000)
+  })
 })
