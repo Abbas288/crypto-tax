@@ -13,4 +13,12 @@ describe('TransactionReader', () => {
       { type: 'divest', asset: 'Bitcoin', quantity: 0.4, amount: 40000 },
     ])
   })
+
+  test('parse should skip empty rows, such as a line break at the end', () => {
+    const reader = new TransactionReader()
+
+    const transactions = reader.parse('type,asset,quantity,amount\nbuy,Bitcoin,0.5,20000\n')
+
+    expect(transactions).toHaveLength(1)
+  })
 })
