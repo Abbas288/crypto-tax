@@ -36,6 +36,15 @@ export class K4SectionD {
   }
 
   /**
+   * One row per asset, in the order the assets were first divested.
+   *
+   * @returns {object[]} Each with asset, gain and loss in SEK.
+   */
+  get rows() {
+    return [...this.#rows].map(([asset, row]) => ({ asset, ...row }))
+  }
+
+  /**
    * The summed row of an asset, without storing anything.
    *
    * @param {string} asset Such as 'Bitcoin'.
