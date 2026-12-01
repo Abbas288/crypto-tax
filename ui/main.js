@@ -4,26 +4,48 @@ import { Portfolio } from '../src/Portfolio.js'
 import { TaxCalculator } from '../src/TaxCalculator.js'
 import { TransactionReader } from '../src/TransactionReader.js'
 
+const exampleSelect = document.querySelector('#example')
 const fileInput = document.querySelector('#csv-file')
 const rowsBody = document.querySelector('#k4-rows')
 const errorBox = document.querySelector('#error')
+const csvBox = document.querySelector('#csv-box')
+const csvTitle = document.querySelector('#csv-title')
+const csvText = document.querySelector('#csv-text')
 const kronor = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 0 })
+
+exampleSelect.addEventListener('change', async () => {
+  if (exampleSelect.value) {
+    const response = await fetch(`/ui/examples/${exampleSelect.value}`)
+    show(await response.text(), exampleSelect.value)
+  }
+})
 
 fileInput.addEventListener('change', async () => {
   const [file] = fileInput.files
-  if (!file) {
-    return
+  if (file) {
+    show(await file.text(), file.name)
   }
+})
 
+/**
+ * Runs the CSV through the calculator and shows K4 section D, or the error, and the file it came from.
+ *
+ * @param {string} csv With the header type,asset,quantity,amount.
+ * @param {string} fileName Shown above the file content, such as 'skatteverket-eva.csv'.
+ */
+function show(csv, fileName) {
   const k4 = new K4SectionD()
   const calculator = new TaxCalculator({
     reader: new TransactionReader(),
     portfolio: new Portfolio(new HoldingFactory()),
     k4,
   })
+  csvTitle.textContent = `CSV-fil: ${fileName}`
+  csvText.textContent = csv
+  csvBox.classList.remove('d-none')
 
   try {
-    calculator.calculate(await file.text())
+    calculator.calculate(csv)
     rowsBody.replaceChildren(...k4.rows.map(toTableRow))
     errorBox.classList.add('d-none')
   } catch (error) {
@@ -31,7 +53,7 @@ fileInput.addEventListener('change', async () => {
     errorBox.textContent = error.message
     errorBox.classList.remove('d-none')
   }
-})
+}
 
 /**
  * One K4 row as a table row, amounts rounded to whole kronor.

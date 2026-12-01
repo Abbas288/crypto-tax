@@ -48,7 +48,24 @@
           <code>type,asset,quantity,amount</code>, där <code>type</code> är <code>buy</code> eller
           <code>divest</code> och beloppen är i kronor.
         </p>
-        <input class="form-control mb-3" type="file" id="csv-file" accept=".csv,text/csv" />
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="example" class="form-label">Exempel</label>
+            <select class="form-select" id="example">
+              <option value="">Välj ett exempel</option>
+              <option value="skatteverket-anela.csv">Skatteverket: Anela</option>
+              <option value="skatteverket-eva.csv">Skatteverket: Eva</option>
+              <option value="two-assets.csv">Två kryptovalutor</option>
+              <option value="many-small-sales.csv">Många små försäljningar</option>
+              <option value="error-oversell.csv">Fel: säljer mer än innehavet</option>
+              <option value="error-unknown-type.csv">Fel: okänd typ</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="csv-file" class="form-label">Egen CSV-fil</label>
+            <input class="form-control" type="file" id="csv-file" accept=".csv,text/csv" />
+          </div>
+        </div>
         <div class="alert alert-danger d-none" id="error" role="alert"></div>
         <table class="table table-btc">
           <thead>
@@ -60,6 +77,11 @@
           </thead>
           <tbody id="k4-rows"></tbody>
         </table>
+        <div class="d-none" id="csv-box">
+          <h2 class="h6 mt-4" id="csv-title"></h2>
+          <p class="small text-body-secondary mb-2">Innehållet i CSV-filen som beräkningen ovan bygger på.</p>
+          <pre class="bg-body-tertiary p-3 small" id="csv-text"></pre>
+        </div>
       </div>
     </main>
 

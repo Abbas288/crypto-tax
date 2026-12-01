@@ -1,24 +1,46 @@
 # Crypto tax calculator
 
-Calculates the Swedish tax figures for crypto assets with the average cost method (genomsnittsmetoden) and prepares
-section D of annexe K4, the form for crypto assets in the Swedish income tax return. The rules and words follow
-Skatteverket (the Swedish Tax Agency). Built with test-driven development (TDD) for assignment A1.a2 in 1DV609
-Software Testing at Linnaeus University.
+Swedish crypto tax with the average cost method (genomsnittsmetoden), reported as section D of annexe K4. Rules and
+terms follow Skatteverket (the Swedish Tax Agency). Built test-first (TDD) for assignment A1.a2 in 1DV609 Software
+Testing, Linnaeus University.
 
 ## Run it
 
-Requires Node.js 22 or later.
+Node.js 22 or later.
 
 ```sh
 npm install
-npm run dev              # the web page on http://localhost:5173
-npm test                 # all tests
-npm run test:coverage    # tests with coverage of src/
-npm run ready            # format, lint fix and tests
+npm run dev              # page on http://localhost:5173
+npm test
+npm run test:coverage    # coverage of src/
+npm run ready            # format, lint fix, tests
 ```
 
-On the page, choose a CSV file. `ui/example.csv` holds Skatteverket's example for Eva, and the page should show
-Bitcoin with a gain of 15 620 and a loss of 5 000 kronor.
+## Examples
+
+The files in `ui/examples/` seed the page, one scenario each. Expected results in kronor, rounded to whole kronor
+as on the page:
+
+| File                     | Scenario                                                                       | Expected result                                                   |
+| ------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `skatteverket-anela.csv` | Two buys, one sale                                                             | Bitcoin: gain 22 857, loss 0                                      |
+| `skatteverket-eva.csv`   | Buys, sales and a payment with crypto, one sale at a loss                      | Bitcoin: gain 15 620, loss 5 000                                  |
+| `two-assets.csv`         | Bitcoin and Ethereum mixed, one K4 row per asset                               | Ethereum: gain 10 000, loss 20 000; Bitcoin: gain 100 000, loss 0 |
+| `many-small-sales.csv`   | One buy of 2 bitcoin, ten sales of 0.01 at 640 kronor each in acquisition cost | Bitcoin: gain 190, loss 140                                       |
+| `error-oversell.csv`     | Sells 2 bitcoin with 1 held                                                    | Error: Cannot divest more units than held.                        |
+| `error-unknown-type.csv` | `sel` instead of `divest`                                                      | Error: Unknown type "sel", expected buy or divest.                |
+
+### Where the expected results come from
+
+**Skatteverket is our oracle.** The expected results for the two `skatteverket-` files are Skatteverket's own figures
+from its worked examples, not output from this code. The Anela example is on Skatteverket's
+[crypto page](https://www.skatteverket.se/privat/skatter/vardepapper/andratillgangar/kryptovalutor.4.15532c7b1442f256bae11b60.html),
+under the heading "Om du säljer all kryptovaluta av samma slag vid samma tillfälle" (If you sell all crypto of the same
+kind at the same time). The same figures are the expected values in the tests.
+
+The other expected results are worked out by hand with the average cost method, independently of the code.
+`many-small-sales.csv` uses the purchase from Skatteverket's example for Eddie (2 bitcoin for 128 000 kronor) with our
+own sale prices.
 
 ## CSV format
 
@@ -28,45 +50,36 @@ buy,Bitcoin,0.5,20000
 divest,Bitcoin,0.4,40000
 ```
 
-- `type`: `buy`, or `divest` for a sale, swap or payment (all are divestments for Skatteverket).
-- `asset`: the name reported on K4, such as `Bitcoin`.
-- `quantity`: units, decimal point, can be a fraction.
-- `amount`: in SEK; the acquisition cost for a buy, the sale price (or market value for a swap or payment) for a
-  divestment.
+`type` is `buy` or `divest` (sale, swap or payment). `amount` is in SEK: the acquisition cost for a buy, the sale
+price or market value for a divestment.
 
 ## Design
 
-| Class               | Responsibility                                                                   | Depends on                             |
-| ------------------- | -------------------------------------------------------------------------------- | -------------------------------------- |
-| `TransactionReader` | Parses the CSV and rejects unknown types.                                        |                                        |
-| `Holding`           | One asset: quantity, average cost, divestments costed at the average.            | `Divestment` (creates it)              |
-| `Divestment`        | One divestment: sale price, acquisition cost, gain and loss as separate amounts. |                                        |
-| `HoldingFactory`    | Creates a new `Holding`.                                                         | `Holding` (creates it)                 |
-| `Portfolio`         | One `Holding` per asset.                                                         | a holding factory, injected            |
-| `K4SectionD`        | Sums gains and losses per asset, without offsetting one against the other.       |                                        |
-| `TaxCalculator`     | Runs the transactions through the portfolio and adds the divestments to K4.      | reader, portfolio and K4, all injected |
+| Class               | Responsibility                            | Depends on                      |
+| ------------------- | ----------------------------------------- | ------------------------------- |
+| `TransactionReader` | Parses the CSV, rejects unknown types     |                                 |
+| `Holding`           | One asset: quantity and average cost      | creates `Divestment`            |
+| `Divestment`        | Sale price, acquisition cost, gain, loss  |                                 |
+| `HoldingFactory`    | Creates a `Holding`                       | creates `Holding`               |
+| `Portfolio`         | One `Holding` per asset                   | holding factory, injected       |
+| `K4SectionD`        | Gains and losses per asset, no offsetting |                                 |
+| `TaxCalculator`     | Transactions to portfolio to K4           | reader, portfolio, K4, injected |
 
-The page in `ui/` only connects these classes to the browser and rounds the amounts to whole kronor for display. It
-holds no tax rules, so it is not unit tested and not part of the coverage.
+`ui/` only wires the classes to the page and holds no tax rules, so it is neither unit tested nor measured.
 
 ## Tests
 
-- **Unit tests** in `test/`, one file per class. Dependencies are replaced with test doubles so that only a bug in the
-  class under test fails its tests: stubs, mocks (`vi.fn`), a spy (`vi.spyOn`) and a dummy.
-- **Integration test** in `test/TaxCalculator.integration.test.js`: the real classes together, checked against
-  Skatteverket's example for Anela.
-- **Oracles:** expected values come from Skatteverket's worked examples where possible.
+- Unit tests in `test/`, one file per class. Dependencies are replaced by stubs, mocks (`vi.fn`), a spy
+  (`vi.spyOn`) and a dummy, so only a bug in the class under test fails its tests.
+- Integration test in `test/TaxCalculator.integration.test.js`: the real classes against Skatteverket's Anela example.
+- Oracle: see [Where the expected results come from](#where-the-expected-results-come-from).
 
-## TDD history and coverage
+## TDD history
 
-Every step is a commit pushed to GitLab, with the step first in the message: `red:` (a failing test), `green:` (the
-code that makes it pass), `refactor:` (cleanup without new behaviour) and `coverage:` (a saved measurement). A
-`test:` commit is a test that passed at once, with the reason in the message. The CI job `test-red` checks that a
-`red:` commit really has a failing test.
-
-Coverage reports are in `coverage-reports/`, where `README.md` explains each report and its name.
+One pushed commit per step: `red:`, `green:`, `refactor:`, `coverage:`, and `test:` for a test that passed at once
+(reason in the message). The CI job `test-red` checks that a `red:` commit has a failing test. Coverage reports are in
+`coverage-reports/`.
 
 ## Not covered
 
-Fees, rounding rules beyond whole kronor on the page, DeFi, staking, mining and other special cases on Skatteverket's
-crypto page.
+Fees, DeFi, staking and mining.

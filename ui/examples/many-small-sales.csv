@@ -1,0 +1,12 @@
+type,asset,quantity,amount
+buy,Bitcoin,2,128000
+divest,Bitcoin,0.01,700
+divest,Bitcoin,0.01,620
+divest,Bitcoin,0.01,650
+divest,Bitcoin,0.01,600
+divest,Bitcoin,0.01,680
+divest,Bitcoin,0.01,640
+divest,Bitcoin,0.01,590
+divest,Bitcoin,0.01,660
+divest,Bitcoin,0.01,610
+divest,Bitcoin,0.01,700

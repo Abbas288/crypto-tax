@@ -1,0 +1,7 @@
+type,asset,quantity,amount
+buy,Bitcoin,1,400000
+buy,Ethereum,10,300000
+buy,Bitcoin,1,600000
+divest,Ethereum,4,100000
+divest,Bitcoin,0.5,350000
+divest,Ethereum,2,70000

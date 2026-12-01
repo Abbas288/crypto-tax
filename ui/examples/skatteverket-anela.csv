@@ -1,0 +1,4 @@
+type,asset,quantity,amount
+buy,Bitcoin,0.5,20000
+buy,Bitcoin,0.2,10000
+divest,Bitcoin,0.4,40000
