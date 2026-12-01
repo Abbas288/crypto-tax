@@ -3,7 +3,7 @@ import { TransactionReader } from '../src/TransactionReader.js'
 
 describe('TransactionReader', () => {
   test('parse should turn each row after the header into a transaction', () => {
-    const csv = 'type,asset,quantity,amount\nbuy,Bitcoin,0.5,20000\ndivest,Bitcoin,0.4,40000'
+    const csv = ['type,asset,quantity,amount', 'buy,Bitcoin,0.5,20000', 'divest,Bitcoin,0.4,40000'].join('\n')
     const reader = new TransactionReader()
 
     const transactions = reader.parse(csv)
@@ -15,9 +15,10 @@ describe('TransactionReader', () => {
   })
 
   test('parse should skip empty rows, such as a line break at the end', () => {
+    const csv = ['type,asset,quantity,amount', 'buy,Bitcoin,0.5,20000', ''].join('\n')
     const reader = new TransactionReader()
 
-    const transactions = reader.parse('type,asset,quantity,amount\nbuy,Bitcoin,0.5,20000\n')
+    const transactions = reader.parse(csv)
 
     expect(transactions).toHaveLength(1)
   })
