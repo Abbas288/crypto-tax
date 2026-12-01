@@ -26,8 +26,12 @@ export class TaxCalculator {
    * @param {string} csv With the header type,asset,quantity,amount.
    */
   calculate(csv) {
-    for (const { asset, quantity, amount } of this.#reader.parse(csv)) {
-      this.#k4.add(asset, this.#portfolio.divest(asset, quantity, amount))
+    for (const { type, asset, quantity, amount } of this.#reader.parse(csv)) {
+      if (type === 'buy') {
+        this.#portfolio.buy(asset, quantity, amount)
+      } else {
+        this.#k4.add(asset, this.#portfolio.divest(asset, quantity, amount))
+      }
     }
   }
 }
