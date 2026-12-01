@@ -51,5 +51,9 @@ describe('Holding', () => {
     test('divest should throw a RangeError for more units than held', () => {
       expect(() => holding.divest(21, 60000)).toThrow(RangeError)
     })
+
+    test('divest should not throw for exactly the units held', () => {
+      expect(() => holding.divest(20, 80000)).not.toThrow()
+    })
   })
 })
