@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2
+      Coverage enabled with v8
+
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  01:06:40
+   Duration  1.05s (import 41%, worker 33%, transform 17%, tests 9%)
+
+ % Coverage report from v8
+No files with missing coverage.
+4 files fully covered.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 24/24 )
+Branches     : 100% ( 4/4 )
+Functions    : 100% ( 12/12 )
+Lines        : 100% ( 24/24 )
+================================================================================
