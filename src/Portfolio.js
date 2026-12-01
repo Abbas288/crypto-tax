@@ -36,8 +36,13 @@ export class Portfolio {
    * @param {number} quantity Units divested, can be a fraction.
    * @param {number} salePrice Received in SEK, or the market value for a swap or payment.
    * @returns {import('./Divestment.js').Divestment} The amounts for K4 section D.
+   * @throws {RangeError} If the asset was never bought.
    */
   divest(asset, quantity, salePrice) {
+    if (!this.#holdings.has(asset)) {
+      throw new RangeError(`No holding of "${asset}" to divest.`)
+    }
+
     return this.#holdings.get(asset).divest(quantity, salePrice)
   }
 }
