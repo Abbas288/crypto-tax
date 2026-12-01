@@ -1,0 +1,13 @@
+import { describe, expect, test } from 'vitest'
+import { K4SectionD } from '../src/K4SectionD.js'
+
+describe('K4SectionD', () => {
+  test('gainFor should sum the gains of an asset without offsetting its losses', () => {
+    const k4 = new K4SectionD()
+    k4.add('Bitcoin', { gain: 15000, loss: 0 })
+    k4.add('Bitcoin', { gain: 620, loss: 0 })
+    k4.add('Bitcoin', { gain: 0, loss: 5000 })
+
+    expect(k4.gainFor('Bitcoin')).toBe(15620)
+  })
+})
