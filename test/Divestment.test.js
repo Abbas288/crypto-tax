@@ -1,40 +1,34 @@
-import { beforeEach, describe, expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { Divestment } from '../src/Divestment.js'
 
 describe('Divestment', () => {
-  describe('at a gain, sold for 60000 with acquisition cost 45000', () => {
-    let divestment
+  // One sale at a gain and one at a loss; K4 reports gain and loss in separate columns.
+  const outcomes = [
+    { salePrice: 60000, acquisitionCost: 45000, gain: 15000, loss: 0 },
+    { salePrice: 15000, acquisitionCost: 20000, gain: 0, loss: 5000 },
+  ]
 
-    beforeEach(() => {
-      divestment = new Divestment({ salePrice: 60000, acquisitionCost: 45000 })
-    })
+  test.each(outcomes)(
+    'gain should be $gain for sale price $salePrice and acquisition cost $acquisitionCost',
+    ({ salePrice, acquisitionCost, gain }) => {
+      const divestment = new Divestment({ salePrice, acquisitionCost })
 
-    test('gain should be the sale price minus the acquisition cost', () => {
-      expect(divestment.gain).toBe(15000)
-    })
+      expect(divestment.gain).toBe(gain)
+    }
+  )
 
-    test('loss should be 0', () => {
-      expect(divestment.loss).toBe(0)
-    })
+  test.each(outcomes)(
+    'loss should be $loss for sale price $salePrice and acquisition cost $acquisitionCost',
+    ({ salePrice, acquisitionCost, loss }) => {
+      const divestment = new Divestment({ salePrice, acquisitionCost })
 
-    test('acquisitionCost should be the amount it was created with', () => {
-      expect(divestment.acquisitionCost).toBe(45000)
-    })
-  })
+      expect(divestment.loss).toBe(loss)
+    }
+  )
 
-  describe('at a loss, sold for 15000 with acquisition cost 20000', () => {
-    let divestment
+  test('acquisitionCost should be the amount it was created with', () => {
+    const divestment = new Divestment({ salePrice: 60000, acquisitionCost: 45000 })
 
-    beforeEach(() => {
-      divestment = new Divestment({ salePrice: 15000, acquisitionCost: 20000 })
-    })
-
-    test('loss should be the acquisition cost minus the sale price', () => {
-      expect(divestment.loss).toBe(5000)
-    })
-
-    test('gain should be 0', () => {
-      expect(divestment.gain).toBe(0)
-    })
+    expect(divestment.acquisitionCost).toBe(45000)
   })
 })
