@@ -18,4 +18,15 @@ describe('TaxCalculator', () => {
 
     expect(spyAdd).toHaveBeenCalledWith('Bitcoin', stubDivestment)
   })
+
+  test('calculate should pass each buy in the csv to the portfolio', () => {
+    const stubReader = { parse: () => [{ type: 'buy', asset: 'Bitcoin', quantity: 0.5, amount: 20000 }] }
+    const mockPortfolio = { buy: vi.fn(), divest: vi.fn() }
+    const stubK4 = { add: () => {} }
+    const calculator = new TaxCalculator({ reader: stubReader, portfolio: mockPortfolio, k4: stubK4 })
+
+    calculator.calculate('type,asset,quantity,amount')
+
+    expect(mockPortfolio.buy).toHaveBeenCalledWith('Bitcoin', 0.5, 20000)
+  })
 })
