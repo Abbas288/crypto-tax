@@ -18,4 +18,14 @@ describe('K4SectionD', () => {
 
     expect(k4.gainFor('Ethereum')).toBe(3000)
   })
+
+  test('lossFor should sum the losses of one asset without offsetting its gains', () => {
+    const k4 = new K4SectionD()
+    k4.add('Bitcoin', { gain: 15000, loss: 0 })
+    k4.add('Bitcoin', { gain: 0, loss: 5000 })
+    k4.add('Ethereum', { gain: 0, loss: 2000 })
+    k4.add('Bitcoin', { gain: 0, loss: 1000 })
+
+    expect(k4.lossFor('Bitcoin')).toBe(6000)
+  })
 })
