@@ -22,4 +22,11 @@ describe('TransactionReader', () => {
 
     expect(transactions).toHaveLength(1)
   })
+
+  test('parse should throw for a row whose type is neither buy nor divest', () => {
+    const csv = ['type,asset,quantity,amount', 'sel,Bitcoin,0.4,40000'].join('\n')
+    const reader = new TransactionReader()
+
+    expect(() => reader.parse(csv)).toThrow('Unknown type "sel"')
+  })
 })
