@@ -27,13 +27,16 @@ describe('Portfolio', () => {
   })
 
   test('divest should return the divestment from the holding of that asset', () => {
+    const bitcoinDivestment = {}
     const ethereumDivestment = {}
+
+    const stubBitcoinHolding = { buy: vi.fn(), divest: () => bitcoinDivestment }
+    const stubEthereumHolding = { buy: vi.fn(), divest: () => ethereumDivestment }
+
     const stubFactory = {
-      create: vi
-        .fn()
-        .mockReturnValueOnce({ buy: vi.fn(), divest: vi.fn() })
-        .mockReturnValueOnce({ buy: vi.fn(), divest: () => ethereumDivestment }),
+      create: vi.fn().mockReturnValueOnce(stubBitcoinHolding).mockReturnValueOnce(stubEthereumHolding),
     }
+
     const portfolio = new Portfolio(stubFactory)
     portfolio.buy('Bitcoin', 0.5, 20000)
     portfolio.buy('Ethereum', 2, 30000)
