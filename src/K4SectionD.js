@@ -38,10 +38,19 @@ export class K4SectionD {
   /**
    * One row per asset, in the order the assets were first divested.
    *
-   * @returns {object[]} Each with asset, gain and loss in SEK.
+   * @returns {object[]} Each with asset, gain and loss in SEK,
+   *   such as { asset: 'Bitcoin', gain: 15000, loss: 5000 }.
    */
   get rows() {
-    return [...this.#rows].map(([asset, row]) => ({ asset, ...row }))
+    const assetRowPairs = [...this.#rows.entries()]
+
+    const rowsWithAsset = assetRowPairs.map((pair) => {
+      const [asset, row] = pair
+      const rowWithAsset = { asset, ...row }
+      return rowWithAsset
+    })
+
+    return rowsWithAsset
   }
 
   /**
