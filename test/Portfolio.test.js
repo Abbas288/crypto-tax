@@ -47,9 +47,11 @@ describe('Portfolio', () => {
   })
 
   test('divest should throw for an asset that was never bought', () => {
-    const dummyFactory = { create: () => ({}) }
+    const dummyFactory = {}
     const portfolio = new Portfolio(dummyFactory)
 
-    expect(() => portfolio.divest('Ethereum', 1, 25000)).toThrow('No holding of "Ethereum"')
+    const divestNeverBought = () => portfolio.divest('Ethereum', 1, 25000)
+
+    expect(divestNeverBought).toThrow('No holding of "Ethereum"')
   })
 })
