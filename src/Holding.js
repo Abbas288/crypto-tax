@@ -19,7 +19,8 @@ export class Holding {
   /**
    * Acquisition cost per unit, by the average cost method.
    *
-   * @returns {number} In SEK, recalculated after every buy.
+   * @returns {number} In SEK, recalculated after every buy. NaN without units, since Skatteverket
+   *   (the Swedish Tax Agency) defines the average only for units held.
    */
   get averageCost() {
     return this.#acquisitionCost / this.#quantity
