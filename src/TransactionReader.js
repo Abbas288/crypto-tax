@@ -1,9 +1,9 @@
-const TYPES = ['buy', 'divest']
-
 /**
  * Reads buys and divestments from CSV text with the header type,asset,quantity,amount.
  */
 export class TransactionReader {
+  static #TYPES = ['buy', 'divest']
+
   /**
    * One transaction per row after the header; empty rows are skipped.
    *
@@ -39,7 +39,7 @@ export class TransactionReader {
    */
   #toTransaction(row) {
     const [type, asset, quantity, amount] = row.split(',')
-    if (!TYPES.includes(type)) {
+    if (!TransactionReader.#TYPES.includes(type)) {
       throw new Error(`Unknown type "${type}", expected buy or divest.`)
     }
 
