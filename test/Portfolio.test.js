@@ -13,7 +13,10 @@ describe('Portfolio', () => {
   })
 
   test('buy should create one holding per asset', () => {
-    const mockFactory = { create: vi.fn(() => ({ buy: vi.fn() })) }
+    function createStubHolding() {
+      return { buy: vi.fn() }
+    }
+    const mockFactory = { create: vi.fn(createStubHolding) }
     const portfolio = new Portfolio(mockFactory)
 
     portfolio.buy('Bitcoin', 0.5, 20000)
