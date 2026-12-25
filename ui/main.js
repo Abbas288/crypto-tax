@@ -15,7 +15,7 @@ const kronor = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 0 })
 
 exampleSelect.addEventListener('change', async () => {
   if (exampleSelect.value) {
-    const response = await fetch(`/ui/examples/${exampleSelect.value}`)
+    const response = await fetch(`./ui/examples/${exampleSelect.value}`)
     show(await response.text(), exampleSelect.value)
   }
 })
