@@ -1,3 +1,4 @@
+import { CsvSource } from '../src/CsvSource.js'
 import { HoldingFactory } from '../src/HoldingFactory.js'
 import { K4SectionD } from '../src/K4SectionD.js'
 import { Portfolio } from '../src/Portfolio.js'
@@ -12,6 +13,7 @@ const csvBox = document.querySelector('#csv-box')
 const csvTitle = document.querySelector('#csv-title')
 const csvText = document.querySelector('#csv-text')
 const kronor = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 0 })
+const source = new CsvSource({ exampleSelect })
 
 exampleSelect.addEventListener('change', async () => {
   if (exampleSelect.value) {
@@ -23,6 +25,7 @@ exampleSelect.addEventListener('change', async () => {
 fileInput.addEventListener('change', async () => {
   const [file] = fileInput.files
   if (file) {
+    source.useFile()
     show(await file.text(), file.name)
   }
 })
