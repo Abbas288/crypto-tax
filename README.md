@@ -64,6 +64,7 @@ price or market value for a divestment.
 | `Portfolio`         | One `Holding` per asset                   | holding factory, injected       |
 | `K4SectionD`        | Gains and losses per asset, no offsetting |                                 |
 | `TaxCalculator`     | Transactions to portfolio to K4           | reader, portfolio, K4, injected |
+| `CsvSource`         | Clears the example when a file is chosen  | example list, injected          |
 
 `ui/` only wires the classes to the page and holds no tax rules, so it is neither unit tested nor measured.
 
