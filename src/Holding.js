@@ -5,7 +5,7 @@ import { Divestment } from './Divestment.js'
  * The units of one crypto asset and what they cost.
  */
 export class Holding {
-  #quantity = new Big(0)
+  #unitsHeld = new Big(0)
   #acquisitionCost = 0
 
   /**
@@ -14,7 +14,7 @@ export class Holding {
    * @returns {number} Can be a fraction, such as 0.5 BTC.
    */
   get quantity() {
-    return this.#quantity.toNumber()
+    return this.#unitsHeld.toNumber()
   }
 
   /**
@@ -34,7 +34,7 @@ export class Holding {
    * @param {number} acquisitionCost Paid for the units, in SEK.
    */
   buy(quantity, acquisitionCost) {
-    this.#quantity = this.#quantity.plus(quantity)
+    this.#unitsHeld = this.#unitsHeld.plus(quantity)
     this.#acquisitionCost += acquisitionCost
   }
 
@@ -47,13 +47,33 @@ export class Holding {
    * @throws {RangeError} If quantity is more than the units held.
    */
   divest(quantity, salePrice) {
-    if (this.#quantity.lt(quantity)) {
+    if (this.#isMoreThanHeld(quantity)) {
       throw new RangeError('Cannot divest more units than held.')
     }
 
     const acquisitionCost = this.averageCost * quantity
-    this.#quantity = this.#quantity.minus(quantity)
-    this.#acquisitionCost -= acquisitionCost
+    this.#remove(quantity, acquisitionCost)
     return new Divestment({ salePrice, acquisitionCost })
+  }
+
+  /**
+   * Whether a quantity exceeds the units held.
+   *
+   * @param {number} quantity Units to divest.
+   * @returns {boolean} False when exactly all units are divested.
+   */
+  #isMoreThanHeld(quantity) {
+    return this.#unitsHeld.lt(quantity)
+  }
+
+  /**
+   * Takes the units and their cost out of the holding.
+   *
+   * @param {number} quantity Units divested.
+   * @param {number} acquisitionCost Their share of the total cost, in SEK.
+   */
+  #remove(quantity, acquisitionCost) {
+    this.#unitsHeld = this.#unitsHeld.minus(quantity)
+    this.#acquisitionCost -= acquisitionCost
   }
 }
