@@ -17,7 +17,7 @@ const source = new CsvSource({ exampleSelect })
 
 exampleSelect.addEventListener('change', async () => {
   if (exampleSelect.value) {
-    const response = await fetch(`./ui/examples/${exampleSelect.value}`)
+    const response = await fetch(new URL(`./examples/${exampleSelect.value}`, import.meta.url))
     show(await response.text(), exampleSelect.value)
   }
 })

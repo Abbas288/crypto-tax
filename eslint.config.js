@@ -7,4 +7,4 @@ import security from '@lnu/eslint-config/security'
 // Browser globals such as document only for the page in ui/.
 const browserForUi = browser.map((config) => ({ ...config, files: ['ui/**/*.js'] }))
 
-export default [...base, ...node, ...jsdoc, ...security, ...browserForUi]
+export default [{ ignores: ['dist/'] }, ...base, ...node, ...jsdoc, ...security, ...browserForUi]
