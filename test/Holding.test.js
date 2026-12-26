@@ -16,6 +16,15 @@ describe('Holding', () => {
     expect(holding.quantity).toBe(2)
   })
 
+  test('divest should allow all units held despite the rounding error in 0.7 + 0.1', () => {
+    const allUnits = 0.8
+    const holding = new Holding()
+    holding.buy(0.7, 70000)
+    holding.buy(0.1, 10000)
+
+    expect(() => holding.divest(allUnits, 80000)).not.toThrow()
+  })
+
   describe('after buying 10 units for 10000 and 10 more for 50000', () => {
     let holding
 
