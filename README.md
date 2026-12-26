@@ -11,6 +11,7 @@ Node.js 22 or later.
 ```sh
 npm install
 npm run dev              # page on http://localhost:5173
+npm run build            # published page
 npm test
 npm run test:coverage    # coverage of src/
 npm run ready            # format, lint fix, tests
@@ -66,6 +67,9 @@ price or market value for a divestment.
 | `TaxCalculator`     | Transactions to portfolio to K4           | reader, portfolio, K4, injected |
 | `CsvSource`         | Clears the example when a file is chosen  | example list, injected          |
 
+`Holding` counts units with [big.js](https://github.com/MikeMcl/big.js), since 0.7 + 0.1 is not exactly 0.8 in
+JavaScript. Without it, selling everything could be refused.
+
 `ui/` only wires the classes to the page and holds no tax rules, so it is neither unit tested nor measured.
 
 ## Tests
@@ -80,6 +84,13 @@ price or market value for a divestment.
 One pushed commit per step: `red:`, `green:`, `refactor:`, `coverage:`, and `test:` for a test that passed at once
 (reason in the message). The CI job `test-red` checks that a `red:` commit has a failing test. Coverage reports are in
 `coverage-reports/`.
+
+## Known limitations
+
+- Negative numbers give wrong figures without an error.
+- Decimal comma is not supported: `0,5` is read as two columns.
+- Text as quantity gives the unclear error "[big.js] Invalid number", as amount `NaN`.
+- `averageCost` can be `Infinity` instead of `NaN` after selling everything, but is never shown on the page.
 
 ## Not covered
 
